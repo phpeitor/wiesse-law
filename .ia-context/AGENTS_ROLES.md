@@ -9,7 +9,8 @@ Guía de trabajo para la landing estática del estudio jurídico. El objetivo es
 - La carpeta `css/` concentra los estilos de la plantilla exportada y los recursos visuales del frontend.
 - La carpeta `js/` concentra scripts de la plantilla, dependencias y comportamiento del sitio.
 - La carpeta `img/` contiene recursos gráficos y assets del sitio; `fonts/` y `webfonts/` contienen tipografías y fuentes.
-- Existe además una versión activa en `.redesign/`, con su propio `index.html`, `css/` y `js/`. Si el trabajo está enfocado en `.redesign`, se debe priorizar ese contexto y no tocar la raíz `js/` ni `css/` salvo instrucción explícita.
+- La versión activa está en la raíz, con `index.html`, `css/` y `js/`.
+- `beta/` conserva la versión anterior del sitio y no debe modificarse salvo que se solicite explícitamente trabajar sobre esa copia.
 - El repositorio es una landing estática compatible con Apache; no contiene `wp-content`, `wp-includes`, backend, `php`, `.env`, base de datos ni flujo de build.
 - Este archivo y sus reglas viven en `.ia-context/` y sirven como guía para agentes; no forman parte del runtime del sitio.
 
@@ -32,14 +33,7 @@ Trabaja principalmente en:
 - `js/`
 - `img/` y fuentes relacionadas
 
-Si la tarea se ejecuta dentro de `.redesign`, entonces el contexto activo pasa a ser:
-
-- `.redesign/index.html`
-- `.redesign/css/`
-- `.redesign/js/`
-- `.redesign/img/`
-
-En ese caso, no se deben modificar archivos de la raíz del proyecto (`css/`, `js/`) por accidente.
+El contexto activo son los archivos de la raíz. No usar las rutas o recursos de `beta/` para implementar cambios en la versión vigente.
 
 Debe:
 

@@ -7,9 +7,9 @@
   <img src="https://gramotech.net/html/balad/images/rec-event4.jpg" alt="Instagram" width="700">
 </a>
 
-Wiesse & Consultores es el sitio institucional de una firma legal. La versión vigente y el foco de mantenimiento están en **[`.redesign/`](.redesign/)**, una renovación integral de la experiencia web con páginas, componentes compartidos, recursos visuales y endpoints PHP.
+Wiesse & Consultores es el sitio institucional de una firma legal. La versión vigente y el foco de mantenimiento están en la raíz del repositorio, una renovación integral de la experiencia web con páginas, componentes compartidos, recursos visuales y endpoints PHP.
 
-Los archivos web de la raíz corresponden a una versión anterior. Para ejecutar, mantener o ampliar el sitio vigente, trabaja dentro de `.redesign/`; conserva su estructura y las rutas relativas entre páginas, recursos y endpoints.
+Los archivos conservados de la versión anterior están en `beta/`. Para ejecutar, mantener o ampliar el sitio vigente, trabaja en la raíz y conserva las rutas relativas entre páginas, recursos y endpoints.
 
 ## Rediseño web
 
@@ -27,7 +27,7 @@ El frontend no requiere un proceso de compilación ni gestores de paquetes. Las 
 ## Requisitos
 
 - PHP 8.1 o posterior, con extensiones `mbstring` y `curl` habilitadas.
-- Permisos de escritura para que PHP cree y actualice `.redesign/storage/`.
+- Permisos de escritura para que PHP cree y actualice `storage/`.
 - Navegador moderno con soporte para `fetch`, `FormData` y `URL`.
 - No se requiere Composer, Node.js ni un framework para ejecutar la web.
 
@@ -35,22 +35,22 @@ El proyecto no depende de un servidor web ni de un framework en particular. Pued
 
 ## Puesta en marcha local
 
-1. Clona el repositorio y elige un servidor o entorno local que publique `.redesign/` y ejecute PHP. Puede ser el servidor integrado de PHP, un servidor de desarrollo de Laravel debidamente configurado u otro servidor compatible.
-2. Crea `.redesign/.env` a partir de `.redesign/.env.example` y configura las variables requeridas para el entorno. No copies secretos al repositorio.
-3. Verifica que PHP pueda leer `.redesign/.env`, escribir en `.redesign/storage/` y que el servidor bloquee el acceso HTTP directo a ambos.
+1. Clona el repositorio y elige un servidor o entorno local que publique la raíz del proyecto y ejecute PHP. Puede ser el servidor integrado de PHP, un servidor de desarrollo de Laravel debidamente configurado u otro servidor compatible.
+2. Crea `.env` a partir de `.env.example` y configura las variables requeridas para el entorno. No copies secretos al repositorio.
+3. Verifica que PHP pueda leer `.env`, escribir en `storage/` y que el servidor bloquee el acceso HTTP directo a ambos.
 4. Para desarrollo local sin framework, inicia el servidor integrado de PHP desde la raíz del repositorio:
 
    ```bash
-   php -S 127.0.0.1:8000 -t .redesign
+   php -S 127.0.0.1:8000
    ```
 
    Abre `http://127.0.0.1:8000/`; la página de contacto está en `http://127.0.0.1:8000/contacto.html`.
 
-Las rutas del frontend son relativas a `.redesign/`. En producción, configura el document root o la publicación para conservar esas rutas, ejecutar `api/*.php` y no exponer archivos de configuración o almacenamiento. Si se integra en un entorno Laravel, hay que configurar explícitamente la ejecución de estos endpoints; el proyecto no depende de Laravel ni de sus rutas.
+Las rutas del frontend son relativas a la raíz del proyecto. En producción, configura el document root o la publicación para conservar esas rutas, ejecutar `api/*.php` y no exponer archivos de configuración o almacenamiento. Si se integra en un entorno Laravel, hay que configurar explícitamente la ejecución de estos endpoints; el proyecto no depende de Laravel ni de sus rutas.
 
 ## Configuración de entorno
 
-El archivo activo es **`.redesign/.env`**. `.redesign/api/config.php` lee las variables del servidor y devuelve al navegador solo los valores públicos de configuración (`CALENDIFY_URL`, `PHONE`, `WHATSAPP`). No cargues el archivo `.env` desde JavaScript ni lo sirvas como archivo estático.
+El archivo activo es **`.env`**. `api/config.php` lee las variables del servidor y devuelve al navegador solo los valores públicos de configuración (`CALENDIFY_URL`, `PHONE`, `WHATSAPP`). No cargues el archivo `.env` desde JavaScript ni lo sirvas como archivo estático.
 
 Variables principales:
 
@@ -70,7 +70,7 @@ No uses valores vacíos para variables marcadas como requeridas. Los secretos de
 ## Estructura del rediseño
 
 ```text
-.redesign/
+/
 ├── index.html              # Inicio y secciones principales
 ├── contacto.html           # Página de contacto
 ├── head.html                # Cabecera y navegación compartidas
@@ -98,7 +98,7 @@ Los fragmentos compartidos `head.html`, `footer.html` y `modal_form.html` se ins
 - Suscripción: el mismo endpoint guarda suscriptores en `storage/newsletter-subscribers.json` y evita duplicados por correo.
 - Voluntariado: `api/save-volunteer.php` valida los datos y escribe en `storage/volunteers.json`.
 - Los endpoints crean el directorio de almacenamiento cuando hace falta y usan bloqueo de archivo durante la escritura.
-- Protege `.redesign/.env` y `.redesign/storage/` contra solicitudes HTTP directas. La configuración del servidor elegido debe aplicar esa restricción; las reglas `.htaccess` incluidas solo tienen efecto en servidores que las soporten.
+- Protege `.env` y `storage/` contra solicitudes HTTP directas. La configuración del servidor elegido debe aplicar esa restricción; las reglas `.htaccess` incluidas solo tienen efecto en servidores que las soporten.
 
 No expongas datos de formularios en páginas públicas ni registres credenciales en el control de versiones. Conserva copias de seguridad de los JSON de producción según la política de operación del sitio. Antes de publicar, retira datos de prueba y confirma que los archivos JSON no sean descargables desde el navegador.
 
@@ -106,15 +106,15 @@ No expongas datos de formularios en páginas públicas ni registres credenciales
 
 ```mermaid
 flowchart TD
-    U[Visitante] --> P[Páginas HTML en .redesign]
+    U[Visitante] --> P[Páginas HTML en la raíz]
     P --> A[CSS y JavaScript del frontend]
     A --> C[api/config.php]
-    C --> E[(Variables privadas en .redesign/.env)]
+    C --> E[(Variables privadas en .env)]
     A -->|Formulario de contacto| F[api/save-form.php]
     A -->|Suscripción| F
     A -->|Solicitud de voluntariado| V[api/save-volunteer.php]
     A -->|Consulta de DNI y clima| X[Endpoints PHP correspondientes]
-    F --> J[(JSON en .redesign/storage)]
+    F --> J[(JSON en storage)]
     V --> J
 ```
 
@@ -132,7 +132,7 @@ flowchart TD
 ## Convenciones de desarrollo
 
 - Mantén la separación de responsabilidades: estructura en HTML, presentación en `css/` y comportamiento en `js/`; evita estilos y scripts inline.
-- Reutiliza componentes, clases y patrones que ya existan dentro de `.redesign/`.
+- Reutiliza componentes, clases y patrones que ya existan en la versión activa.
 - Mantén las etiquetas, mensajes, atributos accesibles y textos de interfaz en español.
 - Valida la información tanto en el navegador como en el endpoint PHP; la validación del cliente no sustituye a la del servidor.
 - Construye contenido dinámico con APIs DOM y `textContent`, evitando insertar datos de usuario como HTML.
@@ -142,17 +142,17 @@ flowchart TD
 ## Verificación antes de entregar
 
 ```bash
-php -l .redesign/api/config.php
-php -l .redesign/api/save-form.php
-php -l .redesign/api/save-volunteer.php
-node --check .redesign/js/custom.js
+php -l api/config.php
+php -l api/save-form.php
+php -l api/save-volunteer.php
+node --check js/custom.js
 git diff --check
 ```
 
 Prueba en el servidor elegido el envío válido e inválido de los formularios, las respuestas de los endpoints y que los archivos bajo `storage/` no sean descargables desde el navegador.
 
-Para una revisión previa al despliegue, confirma además que `.redesign/.env` corresponda al entorno, que `storage/` tenga permisos mínimos de escritura y que los formularios muestren correctamente sus estados de carga, éxito y error.
+Para una revisión previa al despliegue, confirma además que `.env` corresponda al entorno, que `storage/` tenga permisos mínimos de escritura y que los formularios muestren correctamente sus estados de carga, éxito y error.
 
 ## Contexto para contribuciones
 
-Las reglas de interfaz y las notas operativas para colaboradores y asistentes se encuentran en [.ia-context/FRONTEND_RULES.md](.ia-context/FRONTEND_RULES.md) y [.ia-context/AGENTS_ROLES.md](.ia-context/AGENTS_ROLES.md). Al realizar cambios, prioriza el rediseño ubicado en `.redesign/`.
+Las reglas de interfaz y las notas operativas para colaboradores y asistentes se encuentran en [.ia-context/FRONTEND_RULES.md](.ia-context/FRONTEND_RULES.md) y [.ia-context/AGENTS_ROLES.md](.ia-context/AGENTS_ROLES.md). Al realizar cambios, trabaja sobre la versión ubicada en la raíz y conserva `beta/` como referencia de la versión anterior.
