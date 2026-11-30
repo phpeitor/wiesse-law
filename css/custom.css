@@ -3384,6 +3384,117 @@ li.header-weather {
 .volunteer-modal .volunteer-form-status.is-error {
 	color: #ffb3b3;
 }
+
+.meetings-events-admin {
+	padding: 40px 15px 60px;
+}
+.meetings-events-admin h1 {
+	margin: 12px 0 24px;
+}
+.meetings-events-back {
+	display: inline-block;
+	margin-bottom: 8px;
+	color: #40407e;
+	font-weight: 700;
+}
+.meetings-events-toolbar,
+.meetings-events-actions {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-bottom: 18px;
+}
+.meetings-events-toolbar input {
+	min-width: 260px;
+}
+.meetings-events-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+.meetings-events-grid label {
+	display: flex;
+	flex-direction: column;
+	font-weight: 700;
+}
+.meetings-events-grid input,
+.meetings-events-grid select,
+.meetings-events-grid textarea {
+	width: 100%;
+	margin-top: 6px;
+	border: 1px solid #d8d8e3;
+	padding: 10px;
+}
+.meetings-events-description {
+	grid-column: 1 / -1;
+}
+.meetings-events-actions button,
+.meetings-events-toolbar button,
+.meeting-edit,
+.meeting-delete {
+	border: 0;
+	background: #40407e;
+	color: #fff;
+	padding: 9px 14px;
+	font-weight: 700;
+}
+.meeting-delete {
+	background: #d94148;
+}
+#meetings-feedback.is-error {
+	color: #b51f27;
+}
+#meetings-feedback.is-success {
+	color: #238636;
+}
+.meetings-events-table-wrap {
+	margin-top: 24px;
+	overflow-x: auto;
+}
+.meetings-events-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.meetings-events-table th,
+.meetings-events-table td {
+	border: 1px solid #ddd;
+	padding: 10px;
+	text-align: left;
+}
+.public-events-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+.public-event-card {
+	border: 1px solid #e2e2e8;
+	padding: 22px;
+	background: #fff;
+}
+.public-event-card h6 {
+	margin: 8px 0;
+}
+.public-event-card time,
+.public-event-location {
+	display: block;
+	color: #666;
+}
+
+@media (max-width: 767px) {
+	.meetings-events-grid,
+	.public-events-grid {
+		grid-template-columns: 1fr;
+	}
+	.meetings-events-toolbar,
+	.meetings-events-actions {
+		align-items: stretch;
+		flex-direction: column;
+	}
+	.meetings-events-toolbar input {
+		min-width: 0;
+		width: 100%;
+	}
+}
 .pp_pic_holder .ppt {
 	display: none !important;
 }

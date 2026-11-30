@@ -63,6 +63,7 @@ Variables principales:
 | `API_DNI_URL`, `API_DNI_URL_2` | Para DNI | Proveedores usados por `api/dni.php`. |
 | `API_RUC_URL`, `API_RUC_URL_2` | Según integración | Proveedores para consultas de RUC. |
 | `VOLUNTEERS_API_KEY` | Según integración | Clave usada por la API de voluntariado. |
+| `MEETINGS_EVENTS_API_KEY` | Según integración | Clave administrativa para crear, editar y eliminar reuniones/eventos. |
 | `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Según integración | Claves de reCAPTCHA si se habilita esta protección. |
 
 No uses valores vacíos para variables marcadas como requeridas. Los secretos de integraciones se mantienen en el entorno del servidor y nunca se devuelven al navegador. Configura solo las integraciones que realmente utilice cada entorno.
@@ -126,6 +127,7 @@ flowchart TD
 | `api/save-form.php` | Valida y persiste las consultas y suscripciones. |
 | `api/save-volunteer.php` | Valida y persiste solicitudes de voluntariado. |
 | `api/volunteers.php` | API de gestión de solicitudes; proteger y restringir según el entorno de operación. |
+| `api/meetings-events.php` | CRUD JSON de reuniones y eventos, con clave administrativa para cambios. |
 | `api/dni.php` | Consulta información para validar DNI. |
 | `api/weather.php` | Obtiene los datos meteorológicos configurados. |
 
