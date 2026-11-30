@@ -3544,7 +3544,8 @@ li.header-weather {
 	padding: 40px 0 60px;
 }
 .Mayor-welcome h5 {
-	font-weight: 700;
+	font-family: 'Cormorant Garamond', serif;
+	font-weight: 600;
 	color: #fff;
 	margin: 0 0 16px;
 }
@@ -3591,13 +3592,14 @@ li.header-weather {
 .title-style-3 {
 	margin-bottom: 25px;
 }
-.title-style-3 h3 {
+.title-style-3 h3,
+.team-details-txt h3.stitle {
 	margin: 0 0 15px;
 	color: #333333;
-	font-family: 'Allura', cursive;
+	font-family: 'Cormorant Garamond', serif;
 	font-size: 40px;
-	font-weight: 400;
-	line-height: 1;
+	font-weight: 600;
+	line-height: 1.1;
 }
 .title-style-3 p {
 	margin: 0px;
@@ -4722,7 +4724,8 @@ ul.reports a i {
 
 .explore-community h3 {
 	margin: 0 0 25px;
-	font-weight: 700;
+	font-family: 'Cormorant Garamond', serif;
+	font-weight: 600;
 }
 .community-links-style-two {
 	background: #fafafa;
