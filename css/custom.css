@@ -2972,6 +2972,46 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00000000', e
 .h3-logo-row .h3-logo a {
 	display: inline-block;
 	max-width: 100%;
+	position: relative;
+}
+.h3-logo-row .h3-logo a::after {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	content: "";
+	pointer-events: none;
+	opacity: 0;
+	animation: h3-logo-light-sweep 3.6s ease-in-out 0.8s infinite;
+	background: linear-gradient(110deg, transparent 38%, rgba(64, 64, 126, .45) 46%, #a68437 50%, #f5de9c 52%, #a68437 55%, transparent 64%) 100% 0 / 220% 100% no-repeat;
+	-webkit-mask: url("../images/logo.png") center / contain no-repeat;
+	mask: url("../images/logo.png") center / contain no-repeat;
+}
+.h3-logo-row .h3-logo a:hover::after,
+.h3-logo-row .h3-logo a:focus-visible::after {
+	animation: h3-logo-light-sweep 1.2s ease-in-out;
+}
+@keyframes h3-logo-light-sweep {
+	0% {
+		background-position: 100% 0;
+		opacity: 0;
+	}
+	15%, 85% {
+		opacity: 1;
+	}
+	100% {
+		background-position: -100% 0;
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.h3-logo-row .h3-logo a::after {
+		animation: none;
+	}
+	.h3-logo-row .h3-logo a:hover::after,
+	.h3-logo-row .h3-logo a:focus-visible::after {
+		background-position: 50% 0;
+		opacity: .6;
+	}
 }
 .h3-logo-row .h3-logo img {
 	display: block;
