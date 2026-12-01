@@ -63,6 +63,8 @@ Variables principales:
 | `API_DNI_URL`, `API_DNI_URL_2` | Para DNI | Proveedores usados por `api/dni.php`. |
 | `API_RUC_URL`, `API_RUC_URL_2` | Según integración | Proveedores para consultas de RUC. |
 | `VOLUNTEERS_API_KEY` | Según integración | Clave usada por la API de voluntariado. |
+| `CONTACT_INQUIRIES_API_KEY` | Según integración | Clave de lectura para consultas de contacto. |
+| `NEWSLETTER_SUBSCRIBERS_API_KEY` | Según integración | Clave de lectura para suscriptores del boletín. |
 | `MEETINGS_EVENTS_API_KEY` | Según integración | Clave administrativa para crear, editar y eliminar reuniones/eventos. |
 | `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Según integración | Claves de reCAPTCHA si se habilita esta protección. |
 
@@ -84,6 +86,9 @@ No uses valores vacíos para variables marcadas como requeridas. Los secretos de
 ├── api/                     # Endpoints PHP
 │   ├── config.php           # Configuración pública controlada
 │   ├── save-form.php        # Consultas de contacto y suscripciones
+│   ├── contact-inquiries.php # API protegida de consultas
+│   ├── newsletter-subscribers.php # API protegida de suscriptores
+│   ├── includes/            # Lógica compartida de lectura de formularios
 │   ├── save-volunteer.php   # Solicitudes de voluntariado
 │   ├── volunteers.php       # API de gestión de solicitudes de voluntariado
 │   ├── dni.php              # Validación de DNI
@@ -97,11 +102,19 @@ Los fragmentos compartidos `head.html`, `footer.html` y `modal_form.html` se ins
 
 - Contacto: `api/save-form.php` valida los campos y guarda registros en `storage/contact-inquiries.json`.
 - Suscripción: el mismo endpoint guarda suscriptores en `storage/newsletter-subscribers.json` y evita duplicados por correo.
+- Consulta de formularios: `api/contact-inquiries.php` y `api/newsletter-subscribers.php` exponen los registros mediante `GET` autenticado con su clave `X-API-Key` independiente. Admiten `limit` (máximo 500), `offset` y filtros ISO 8601 opcionales `since`/`until` sobre `created_at`; las respuestas incluyen `data`, `count`, `total` y `has_more`. Si falta la clave del endpoint en `.env`, responde `503`.
 - Voluntariado: `api/save-volunteer.php` valida los datos y escribe en `storage/volunteers.json`.
 - Los endpoints crean el directorio de almacenamiento cuando hace falta y usan bloqueo de archivo durante la escritura.
 - Protege `.env` y `storage/` contra solicitudes HTTP directas. La configuración del servidor elegido debe aplicar esa restricción; las reglas `.htaccess` incluidas solo tienen efecto en servidores que las soporten.
 
 No expongas datos de formularios en páginas públicas ni registres credenciales en el control de versiones. Conserva copias de seguridad de los JSON de producción según la política de operación del sitio. Antes de publicar, retira datos de prueba y confirma que los archivos JSON no sean descargables desde el navegador.
+
+Para integrarlas en otra aplicación, configura las dos claves en el `.env` del servidor y consúmelas desde un backend/proxy sobre HTTPS; no incluyas `X-API-Key` en JavaScript del navegador. Ejemplo:
+
+```http
+GET /api/contact-inquiries.php?limit=100&offset=0
+X-API-Key: <CONTACT_INQUIRIES_API_KEY>
+```
 
 ## Flujo de la aplicación
 
@@ -125,6 +138,8 @@ flowchart TD
 | --- | --- |
 | `api/config.php` | Devuelve al frontend las variables públicas de configuración. |
 | `api/save-form.php` | Valida y persiste las consultas y suscripciones. |
+| `api/contact-inquiries.php` | Lectura paginada y autenticada de consultas de contacto. |
+| `api/newsletter-subscribers.php` | Lectura paginada y autenticada de suscriptores. |
 | `api/save-volunteer.php` | Valida y persiste solicitudes de voluntariado. |
 | `api/volunteers.php` | API de gestión de solicitudes; proteger y restringir según el entorno de operación. |
 | `api/meetings-events.php` | CRUD JSON de reuniones y eventos, con clave administrativa para cambios. |
@@ -146,6 +161,9 @@ flowchart TD
 ```bash
 php -l api/config.php
 php -l api/save-form.php
+php -l api/contact-inquiries.php
+php -l api/newsletter-subscribers.php
+php -l api/includes/form-submissions.php
 php -l api/save-volunteer.php
 node --check js/custom.js
 git diff --check

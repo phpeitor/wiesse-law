@@ -4912,6 +4912,18 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00000000', e
 	background: #fff;
 	color: #144b8b;
 }
+.home3.emergency-numbers .newsletter-form .form-feedback.is-success {
+	margin: 12px 0 0;
+	padding: 9px 12px;
+	border-left: 3px solid #d6bd70;
+	border-radius: 3px;
+	background: rgba(37, 39, 91, .88);
+	color: #fff;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 1.5;
+}
 .home3.emergency-numbers .e-numbers .em-box i {
 	color: #a68437;
 }
