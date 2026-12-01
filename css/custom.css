@@ -4473,7 +4473,10 @@ ul.reports a i {
 }
 .recent-events h3 {
 	color: #fff;
-	font-weight: 400;
+	font-family: 'Cormorant Garamond', serif;
+	font-size: 40px;
+	font-weight: 600;
+	line-height: 1.1;
 	margin: 0 0 20px;
 }
 .recent-events .nav-tabs {
