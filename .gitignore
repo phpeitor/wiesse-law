@@ -8,7 +8,10 @@
 /.vscode/
 /.idea/
 /uploads/
-/storage/
+/resources/blog*.mp4
+/storage/*
+!/storage/
+!/storage/blog-posts.json
 .DS_Store
 Thumbs.db
 npm-debug.log

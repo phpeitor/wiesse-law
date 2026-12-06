@@ -93,6 +93,7 @@ No uses valores vacíos para variables marcadas como requeridas. Los secretos de
 │   ├── volunteers.php       # API de gestión de solicitudes de voluntariado
 │   ├── dni.php              # Validación de DNI
 │   └── weather.php          # Datos meteorológicos
+│   └── blog-posts.php       # Publicaciones públicas del blog
 └── storage/                 # Datos JSON persistidos; acceso HTTP bloqueado
 ```
 
@@ -105,6 +106,7 @@ Los fragmentos compartidos `head.html`, `footer.html` y `modal_form.html` se ins
 - Consulta de formularios: `api/contact-inquiries.php` y `api/newsletter-subscribers.php` exponen los registros mediante `GET` autenticado con su clave `X-API-Key` independiente. Admiten `limit` (máximo 500), `offset` y filtros ISO 8601 opcionales `since`/`until` sobre `created_at`; las respuestas incluyen `data`, `count`, `total` y `has_more`. Si falta la clave del endpoint en `.env`, responde `503`.
 - Voluntariado: `api/save-volunteer.php` valida los datos y escribe en `storage/volunteers.json`.
 - Los endpoints crean el directorio de almacenamiento cuando hace falta y usan bloqueo de archivo durante la escritura.
+- El contenido del Blog Jurídico se mantiene en `storage/blog-posts.json` y se sirve mediante `api/blog-posts.php`.
 - Protege `.env` y `storage/` contra solicitudes HTTP directas. La configuración del servidor elegido debe aplicar esa restricción; las reglas `.htaccess` incluidas solo tienen efecto en servidores que las soporten.
 
 No expongas datos de formularios en páginas públicas ni registres credenciales en el control de versiones. Conserva copias de seguridad de los JSON de producción según la política de operación del sitio. Antes de publicar, retira datos de prueba y confirma que los archivos JSON no sean descargables desde el navegador.

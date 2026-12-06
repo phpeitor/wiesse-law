@@ -468,6 +468,8 @@ jQuery(document).ready(function($) {
     var $legalVideoModal = $('#legal-video-modal');
     var $legalVideoPlayer = $('#legal-video-player');
     var $legalVideoRetry = $('.legal-video-retry');
+    var $legalVideoHint = $('#legal-video-hint');
+    var $legalVideoExternalLink = $('#legal-video-external-link');
     function replayLegalVideo() {
         if (!$legalVideoPlayer.length) return;
         $legalVideoPlayer[0].currentTime = 0;
@@ -475,6 +477,27 @@ jQuery(document).ready(function($) {
         if (playback && typeof playback.catch === 'function') playback.catch(function() {});
     }
     if ($legalVideoModal.length && $legalVideoPlayer.length) {
+        $legalVideoModal.on('show.bs.modal', function(event) {
+            var $trigger = event.relatedTarget ? $(event.relatedTarget) : $();
+            var source = $trigger.attr('data-video') || './resources/main.mp4';
+            var title = $trigger.attr('data-video-title') || 'Carlos Wiesse en TikTok';
+            var externalLink = $trigger.attr('data-video-link') || '';
+            var player = $legalVideoPlayer[0];
+
+            if ($legalVideoPlayer.find('source').attr('src') !== source) {
+                $legalVideoPlayer.find('source').attr('src', source);
+                player.load();
+            }
+            $legalVideoPlayer.attr('aria-label', title);
+            $('#legal-video-title').text(title);
+            if (externalLink) {
+                $legalVideoExternalLink.attr('href', externalLink);
+                $legalVideoHint.prop('hidden', false);
+            } else {
+                $legalVideoHint.prop('hidden', true);
+                $legalVideoExternalLink.attr('href', '#');
+            }
+        });
         $legalVideoModal.on('shown.bs.modal', function() {
             var playback = $legalVideoPlayer[0].play();
             if (playback && typeof playback.catch === 'function') playback.catch(function() {});
