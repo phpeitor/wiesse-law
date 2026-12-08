@@ -63,11 +63,23 @@ function blogListAssets(string $directory, string $prefix, array $extensions): a
 $assetsRequested = $_GET['assets'] ?? '';
 if (is_string($assetsRequested) && $assetsRequested === '1') {
     $projectDirectory = dirname(__DIR__);
+    $folder = $_GET['folder'] ?? '';
+    $imageDirectory = $projectDirectory . DIRECTORY_SEPARATOR . 'images';
+    $imagePrefix = './images/';
+    if ($folder !== '') {
+        $allowedFolders = ['staff', 'blog', 'meet', 'reuniones'];
+        if (!is_string($folder) || !in_array($folder, $allowedFolders, true)) {
+            blogRespond(400, ['error' => 'La carpeta de imágenes no es válida']);
+        }
+        $imageDirectory .= DIRECTORY_SEPARATOR . $folder;
+        $imagePrefix .= $folder . '/';
+    }
+
     blogRespond(200, [
         'data' => [
             'images' => blogListAssets(
-                $projectDirectory . DIRECTORY_SEPARATOR . 'images',
-                './images/',
+                $imageDirectory,
+                $imagePrefix,
                 ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif']
             ),
             'videos' => blogListAssets(

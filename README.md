@@ -110,7 +110,7 @@ Los fragmentos compartidos `head.html`, `footer.html` y `modal_form.html` se ins
 - El contenido del Blog Jurídico se mantiene en `storage/blog-posts.json` y se sirve mediante `api/blog-posts.php`.
 - El staff se mantiene en `storage/staff.json` y se sirve mediante `api/staff.php`. `GET` devuelve miembros activos públicamente; con `X-API-Key` también devuelve los inactivos. `POST`, `PUT`, `PATCH` y `DELETE` requieren `STAFF_API_KEY`.
 - Las imágenes que consumen las APIs se organizan en `images/staff/`, `images/meet/`, `images/reuniones/` e `images/blog/`. Las rutas de imagen en sus respuestas son relativas a la raíz de este sitio; para mostrarlas desde otra web, antepón el dominio de este sitio.
-- `GET /api/blog-posts.php?assets=1` devuelve el catálogo de imágenes y videos, incluyendo archivos en subcarpetas, con rutas relativas al sitio.
+- `GET /api/blog-posts.php?assets=1` devuelve el catálogo de imágenes y videos, incluyendo archivos en subcarpetas, con rutas relativas al sitio. El parámetro opcional `folder` limita las imágenes a `staff`, `blog`, `meet` o `reuniones`; los videos se siguen listando desde `resources/`.
 - Protege `.env` y `storage/` contra solicitudes HTTP directas. La configuración del servidor elegido debe aplicar esa restricción; las reglas `.htaccess` incluidas solo tienen efecto en servidores que las soporten.
 
 No expongas datos de formularios en páginas públicas ni registres credenciales en el control de versiones. Conserva copias de seguridad de los JSON de producción según la política de operación del sitio. Antes de publicar, retira datos de prueba y confirma que los archivos JSON no sean descargables desde el navegador.
@@ -139,7 +139,7 @@ POST /api/staff.php
 Content-Type: application/json
 X-API-Key: <STAFF_API_KEY>
 
-{"name":"Nombre del perfil","role":"Cargo","description":"Descripción","image":"./images/perfil.jpg"}
+{"name":"Nombre del perfil","role":"Cargo","description":"Descripción","image":"./images/staff/perfil.jpg"}
 ```
 
 ## Flujo de la aplicación
