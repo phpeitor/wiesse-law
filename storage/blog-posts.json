@@ -11,7 +11,7 @@
         "video": "./resources/blog1.mp4",
         "image": "",
         "author": "Carlos Wiesse",
-        "author_image": "./images/h3-team1.jpg",
+        "author_image": "./images/staff/h3-team1.jpg",
         "status": "publicado"
     },
     {
@@ -26,7 +26,7 @@
         "video": "./resources/blog2.mp4",
         "image": "",
         "author": "Milene Wiesse",
-        "author_image": "./images/h3-team2.jpg",
+        "author_image": "./images/staff/h3-team2.jpg",
         "status": "publicado"
     },
     {
@@ -39,9 +39,9 @@
         "published_at": "2026-05-20T10:00:00-05:00",
         "comments": 48,
         "video": "",
-        "image": "./images/h3citynews-1.jpg",
+        "image": "./images/blog/h3citynews-1.jpg",
         "author": "Carlos Wiesse",
-        "author_image": "./images/h3-team1.jpg",
+        "author_image": "./images/staff/h3-team1.jpg",
         "status": "publicado"
     },
     {
@@ -54,9 +54,9 @@
         "published_at": "2026-06-03T10:00:00-05:00",
         "comments": 31,
         "video": "",
-        "image": "./images/h3citynews-2.jpg",
+        "image": "./images/blog/h3citynews-2.jpg",
         "author": "Milene Wiesse",
-        "author_image": "./images/h3-team2.jpg",
+        "author_image": "./images/staff/h3-team2.jpg",
         "status": "publicado"
     },
     {
@@ -69,9 +69,9 @@
         "published_at": "2026-07-12T10:00:00-05:00",
         "comments": 26,
         "video": "",
-        "image": "./images/h3citynews-3.jpg",
+        "image": "./images/blog/h3citynews-3.jpg",
         "author": "Traicy de la Cruz",
-        "author_image": "./images/h3-team3.jpg",
+        "author_image": "./images/staff/h3-team3.jpg",
         "status": "publicado"
     },
     {
@@ -84,9 +84,9 @@
         "published_at": "2026-08-21T10:00:00-05:00",
         "comments": 19,
         "video": "",
-        "image": "./images/h3citynews-4.jpg",
+        "image": "./images/blog/h3citynews-4.jpg",
         "author": "Milene Wiesse",
-        "author_image": "./images/h3-team2.jpg",
+        "author_image": "./images/staff/h3-team2.jpg",
         "status": "publicado"
     }
 ]

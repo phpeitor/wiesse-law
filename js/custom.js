@@ -424,35 +424,6 @@ jQuery(document).ready(function($) {
 
 
 
-    // ------- Home Slider Start ------- //
-    if ($('#h3team-slider').length) {
-        $('#h3team-slider').owlCarousel({
-            loop: true,
-            margin: 30,
-
-            dots: false,
-            responsiveClass: true,
-            responsive: {
-                0: {
-                    items: 1,
-                    nav: true
-                },
-                600: {
-                    items: 2,
-                    nav: true
-                },
-                1000: {
-                    items: 2,
-                    nav: true,
-                    loop: false
-                }
-            }
-        })
-    }
-    // ------- Home Slider End ------- //
-
-
-
     // ------- Close Btn ------- //
     if ($('#closebtn').length) {
         $('#closebtn').on('click', function() {

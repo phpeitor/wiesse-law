@@ -144,23 +144,42 @@ function blogAssetFiles(string $directory, string $prefix, array $extensions): a
         blogRespond(500, ['error' => 'No se pudo leer la carpeta ' . $prefix]);
     }
 
-    $files = scandir($directory);
-    if ($files === false) {
-        blogRespond(500, ['error' => 'No se pudo listar la carpeta ' . $prefix]);
-    }
-
     $assets = [];
-    foreach ($files as $file) {
-        $path = $directory . DIRECTORY_SEPARATOR . $file;
-        $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-        if ($file === '.' || $file === '..' || is_link($path) || !is_file($path) || !in_array($extension, $extensions, true)) {
-            continue;
+    $directories = [$directory];
+    while ($directories !== []) {
+        $currentDirectory = array_pop($directories);
+        $files = scandir($currentDirectory);
+        if ($files === false) {
+            blogRespond(500, ['error' => 'No se pudo listar la carpeta ' . $prefix]);
         }
 
-        $assets[] = [
-            'name' => $file,
-            'path' => $prefix . rawurlencode($file),
-        ];
+        foreach ($files as $file) {
+            if ($file === '.' || $file === '..') {
+                continue;
+            }
+
+            $path = $currentDirectory . DIRECTORY_SEPARATOR . $file;
+            if (is_link($path)) {
+                continue;
+            }
+            if (is_dir($path)) {
+                $directories[] = $path;
+                continue;
+            }
+
+            $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+            if (!is_file($path) || !in_array($extension, $extensions, true)) {
+                continue;
+            }
+
+            $relativePath = substr($path, strlen($directory) + 1);
+            $relativePath = str_replace(DIRECTORY_SEPARATOR, '/', $relativePath);
+            $encodedPath = implode('/', array_map('rawurlencode', explode('/', $relativePath)));
+            $assets[] = [
+                'name' => $file,
+                'path' => $prefix . $encodedPath,
+            ];
+        }
     }
 
     usort($assets, static function (array $first, array $second): int {
@@ -202,10 +221,22 @@ if ($method === 'GET') {
         }
 
         $siteDirectory = dirname(__DIR__);
+        $folder = $_GET['folder'] ?? '';
+        $imageDirectory = $siteDirectory . DIRECTORY_SEPARATOR . 'images';
+        $imagePrefix = './images/';
+        if ($folder !== '') {
+            $allowedFolders = ['staff', 'blog', 'meet', 'reuniones'];
+            if (!is_string($folder) || !in_array($folder, $allowedFolders, true)) {
+                blogRespond(400, ['error' => 'La carpeta de imágenes no es válida']);
+            }
+            $imageDirectory .= DIRECTORY_SEPARATOR . $folder;
+            $imagePrefix .= $folder . '/';
+        }
+
         blogRespond(200, [
             'data' => [
-                'images' => blogAssetFiles($siteDirectory . DIRECTORY_SEPARATOR . 'images', './images/', ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif']),
-                'videos' => blogAssetFiles($siteDirectory . DIRECTORY_SEPARATOR . 'resources', './resources/', ['mp4']),
+                'images' => blogAssetFiles($imageDirectory, $imagePrefix, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif']),
+                'videos' => blogAssetFiles($siteDirectory . DIRECTORY_SEPARATOR . 'resources', './resources/', ['mp4', 'webm', 'ogv', 'mov']),
             ],
         ]);
     }

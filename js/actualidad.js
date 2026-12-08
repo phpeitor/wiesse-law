@@ -37,8 +37,8 @@
 
         container.innerHTML = records.map(function (record) {
             var image = record.thumbnail || (action === 'Reservar'
-                ? './images/upce-2.jpg'
-                : './images/upce-1.jpg');
+                ? './images/reuniones/upce-2.jpg'
+                : './images/meet/upce-1.jpg');
             return '<ul class="event-list">' +
                 '<li><strong class="edate">' + text(dateLabel(record.start_at)) + '</strong>' +
                 '<strong class="etime">' + text(timeLabel(record.start_at)) + '</strong></li>' +
@@ -57,7 +57,7 @@
         if (!slider || !nav) return;
 
         slider.innerHTML = records.map(function (record) {
-            var image = record.image || './images/rec-event1.jpg';
+            var image = record.image || './images/meet/rec-event1.jpg';
             var photos = record.photos ? '<li><i class="fas fa-image"></i> ' + text(record.photos) + ' fotos</li>' : '';
             var videos = record.videos ? '<li><i class="fas fa-play-circle"></i> ' + text(record.videos) + ' videos</li>' : '';
 
@@ -72,7 +72,7 @@
         }).join('');
 
         nav.innerHTML = records.map(function (record) {
-            var image = record.image || record.thumbnail || './images/rec-event-small1.jpg';
+            var image = record.image || record.thumbnail || './images/meet/rec-event-small1.jpg';
             return '<div><img src="' + text(image) + '" alt="' + text(record.title) + '"></div>';
         }).join('');
     }
