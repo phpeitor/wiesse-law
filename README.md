@@ -66,6 +66,7 @@ Variables principales:
 | `CONTACT_INQUIRIES_API_KEY` | Según integración | Clave de lectura para consultas de contacto. |
 | `NEWSLETTER_SUBSCRIBERS_API_KEY` | Según integración | Clave de lectura para suscriptores del boletín. |
 | `MEETINGS_EVENTS_API_KEY` | Según integración | Clave administrativa para crear, editar y eliminar reuniones/eventos. |
+| `STAFF_API_KEY` | Sí para cambios | Clave para crear, editar y eliminar miembros del staff mediante `api/staff.php`. |
 | `RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Según integración | Claves de reCAPTCHA si se habilita esta protección. |
 
 No uses valores vacíos para variables marcadas como requeridas. Los secretos de integraciones se mantienen en el entorno del servidor y nunca se devuelven al navegador. Configura solo las integraciones que realmente utilice cada entorno.
@@ -107,6 +108,7 @@ Los fragmentos compartidos `head.html`, `footer.html` y `modal_form.html` se ins
 - Voluntariado: `api/save-volunteer.php` valida los datos y escribe en `storage/volunteers.json`.
 - Los endpoints crean el directorio de almacenamiento cuando hace falta y usan bloqueo de archivo durante la escritura.
 - El contenido del Blog Jurídico se mantiene en `storage/blog-posts.json` y se sirve mediante `api/blog-posts.php`.
+- El staff se mantiene en `storage/staff.json` y se sirve mediante `api/staff.php`. `GET` devuelve miembros activos públicamente; con `X-API-Key` también devuelve los inactivos. `POST`, `PUT`, `PATCH` y `DELETE` requieren `STAFF_API_KEY`.
 - Protege `.env` y `storage/` contra solicitudes HTTP directas. La configuración del servidor elegido debe aplicar esa restricción; las reglas `.htaccess` incluidas solo tienen efecto en servidores que las soporten.
 
 No expongas datos de formularios en páginas públicas ni registres credenciales en el control de versiones. Conserva copias de seguridad de los JSON de producción según la política de operación del sitio. Antes de publicar, retira datos de prueba y confirma que los archivos JSON no sean descargables desde el navegador.
@@ -116,6 +118,26 @@ Para integrarlas en otra aplicación, configura las dos claves en el `.env` del 
 ```http
 GET /api/contact-inquiries.php?limit=100&offset=0
 X-API-Key: <CONTACT_INQUIRIES_API_KEY>
+```
+
+Para administrar el staff desde otra web, configura `STAFF_API_KEY` en este servidor y llama a `api/staff.php` desde el backend de la otra aplicación sobre HTTPS. No incluyas esa clave en JavaScript del navegador. La API admite:
+
+| Método | Uso |
+| --- | --- |
+| `GET /api/staff.php` | Lista miembros activos; admite `limit` y `offset`. Con `X-API-Key` lista también los inactivos. |
+| `GET /api/staff.php?id=<id>` | Obtiene un miembro. |
+| `POST /api/staff.php` | Crea miembro; requiere JSON con `name` y `role`. |
+| `PUT` o `PATCH /api/staff.php?id=<id>` | Actualiza los campos enviados. |
+| `DELETE /api/staff.php?id=<id>` | Elimina el miembro. |
+
+Los cambios requieren el encabezado `X-API-Key`. Los campos opcionales son `description`, `linkedin`, `whatsapp`, `email`, `image`, `status` (`activo` o `inactivo`) y `sort_order`. Ejemplo de creación:
+
+```http
+POST /api/staff.php
+Content-Type: application/json
+X-API-Key: <STAFF_API_KEY>
+
+{"name":"Nombre del perfil","role":"Cargo","description":"Descripción","image":"./images/perfil.jpg"}
 ```
 
 ## Flujo de la aplicación
@@ -145,6 +167,7 @@ flowchart TD
 | `api/save-volunteer.php` | Valida y persiste solicitudes de voluntariado. |
 | `api/volunteers.php` | API de gestión de solicitudes; proteger y restringir según el entorno de operación. |
 | `api/meetings-events.php` | CRUD JSON de reuniones y eventos, con clave administrativa para cambios. |
+| `api/staff.php` | CRUD JSON del staff, con lectura pública de activos y clave administrativa para cambios. |
 | `api/dni.php` | Consulta información para validar DNI. |
 | `api/weather.php` | Obtiene los datos meteorológicos configurados. |
 

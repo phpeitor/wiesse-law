@@ -12,6 +12,7 @@
 /storage/*
 !/storage/
 !/storage/blog-posts.json
+!/storage/staff.json
 .DS_Store
 Thumbs.db
 npm-debug.log
