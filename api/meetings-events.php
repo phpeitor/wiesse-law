@@ -77,6 +77,27 @@ function readRecords(string $storageFile): array
     return array_values($records);
 }
 
+function categorizeMeetingImages(array $record): array
+{
+    $type = (string) ($record['type'] ?? '');
+    foreach (['image', 'thumbnail'] as $field) {
+        $image = $record[$field] ?? '';
+        if (!is_string($image) || strpos($image, './images/') !== 0 || strpos(substr($image, 9), '/') !== false) {
+            continue;
+        }
+
+        $name = substr($image, 9);
+        if (preg_match('/^rec-event(?:-small)?[1-4]\.jpg$/', $name) === 1) {
+            $record[$field] = './images/meet/' . $name;
+        } elseif (preg_match('/^upce-[1-4]\.jpg$/', $name) === 1) {
+            $directory = $type === 'reunion' ? 'reuniones' : 'meet';
+            $record[$field] = './images/' . $directory . '/' . $name;
+        }
+    }
+
+    return $record;
+}
+
 function validDateTime(?string $value): bool
 {
     if ($value === null || $value === '') {
@@ -92,7 +113,7 @@ function validDateTime(?string $value): bool
 }
 
 if ($method === 'GET') {
-    $records = readRecords($storageFile);
+    $records = array_map('categorizeMeetingImages', readRecords($storageFile));
     $id = isset($_GET['id']) ? trim((string) $_GET['id']) : '';
     $type = isset($_GET['type']) ? trim((string) $_GET['type']) : '';
 

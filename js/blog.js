@@ -86,7 +86,7 @@
             var title = text(record.title || '');
             var description = text(record.description || '');
             var author = text(record.author || 'Wiesse & Consultores');
-            var authorImage = text(record.author_image || './images/h3-team1.jpg');
+            var authorImage = text(record.author_image || './images/staff/h3-team1.jpg');
             var comments = Number(record.comments);
             var commentCount = isNaN(comments) ? 0 : comments;
             var target = record.link || '#';
@@ -99,7 +99,7 @@
                     '</video><span class="blog-video-shade" aria-hidden="true"></span>' +
                     '<span class="blog-video-play"><i class="fas fa-play" aria-hidden="true"></i></span>', 'blog-video-launch');
             } else {
-                media = '<img src="' + text(record.image || './images/h3citynews-1.jpg') +
+                media = '<img src="' + text(record.image || './images/blog/h3citynews-1.jpg') +
                     '" alt="' + title + '">';
             }
 

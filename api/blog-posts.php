@@ -11,6 +11,74 @@ function blogRespond(int $status, array $payload): never
     exit;
 }
 
+function blogListAssets(string $directory, string $prefix, array $extensions): array
+{
+    if (!is_dir($directory)) {
+        blogRespond(500, ['error' => 'No se pudo cargar el catálogo de recursos']);
+    }
+
+    $assets = [];
+    $directories = [$directory];
+    while ($directories !== []) {
+        $currentDirectory = array_pop($directories);
+        $files = scandir($currentDirectory);
+        if ($files === false) {
+            blogRespond(500, ['error' => 'No se pudo leer el catálogo de recursos']);
+        }
+
+        foreach ($files as $file) {
+            if ($file === '.' || $file === '..') {
+                continue;
+            }
+
+            $path = $currentDirectory . DIRECTORY_SEPARATOR . $file;
+            if (is_link($path)) {
+                continue;
+            }
+            if (is_dir($path)) {
+                $directories[] = $path;
+                continue;
+            }
+            if (!is_file($path) || !in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), $extensions, true)) {
+                continue;
+            }
+
+            $relativePath = substr($path, strlen($directory) + 1);
+            $relativePath = str_replace(DIRECTORY_SEPARATOR, '/', $relativePath);
+            if (preg_match('~^[A-Za-z0-9][A-Za-z0-9._/-]*$~D', $relativePath) !== 1) {
+                continue;
+            }
+
+            $assets[] = [
+                'path' => $prefix . $relativePath,
+                'name' => $file,
+            ];
+        }
+    }
+
+    usort($assets, static fn(array $first, array $second): int => strcasecmp($first['name'], $second['name']));
+    return $assets;
+}
+
+$assetsRequested = $_GET['assets'] ?? '';
+if (is_string($assetsRequested) && $assetsRequested === '1') {
+    $projectDirectory = dirname(__DIR__);
+    blogRespond(200, [
+        'data' => [
+            'images' => blogListAssets(
+                $projectDirectory . DIRECTORY_SEPARATOR . 'images',
+                './images/',
+                ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif']
+            ),
+            'videos' => blogListAssets(
+                $projectDirectory . DIRECTORY_SEPARATOR . 'resources',
+                './resources/',
+                ['mp4', 'webm', 'ogv', 'mov']
+            ),
+        ],
+    ]);
+}
+
 $storageFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'blog-posts.json';
 
 if (!is_readable($storageFile)) {
