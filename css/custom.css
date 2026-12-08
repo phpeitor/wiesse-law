@@ -5034,6 +5034,20 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00000000', e
 	font-weight: 600;
 	line-height: 1.5;
 }
+.home3.emergency-numbers .newsletter-form .form-feedback.is-error {
+	margin: 12px 0 0;
+	padding: 10px 12px;
+	border: 1px solid #f0b8b8;
+	border-left: 4px solid #a61b1b;
+	border-radius: 4px;
+	background: #fff1f1;
+	box-shadow: 0 2px 8px rgba(35, 20, 20, .18);
+	color: #7a1717;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 1.5;
+}
 .home3.emergency-numbers .e-numbers .em-box i {
 	color: #a68437;
 }
