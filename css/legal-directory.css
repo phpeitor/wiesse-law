@@ -1,0 +1,135 @@
+html:has(#legal-directory[open]) {
+    overflow: hidden;
+}
+
+#legal-directory {
+    width: min(880px, 94vw);
+    max-width: none;
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    color: #252548;
+    box-shadow: 0 20px 70px #10103344;
+    --gap: clamp(16px, 3vw, 28px);
+}
+
+#legal-directory[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+#legal-directory::backdrop {
+    background: rgba(16, 16, 44, .64);
+}
+
+.legal-toolbar {
+    padding: var(--gap);
+    border-bottom: 1px solid #ddddea;
+}
+
+.legal-toolbar button {
+    float: right;
+    width: 44px;
+    height: 44px;
+    background: #efeff7;
+    border: none;
+    border-radius: 50%;
+    font-size: 26px;
+}
+
+#legal-title {
+    margin: 0 48px 6px 0;
+    font-size: clamp(22px, 4vw, 30px);
+    color: #303064;
+}
+
+#legal-note {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: #55556c;
+}
+
+.legal-toolbar input[type="search"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #babad0;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.legal-results {
+    background: #f6f6fa;
+    padding: var(--gap);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.legal-results section:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+    gap: 10px;
+}
+
+.legal-results section:not([hidden]) ~ section {
+    margin-top: 24px;
+}
+
+#legal-directory .legal-results h3 {
+    grid-column: 1 / -1;
+    margin: 0 0 3px;
+    color: #55556c;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.35;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.legal-results a {
+    position: relative;
+    padding: 14px 34px 14px 16px;
+    background: white;
+    border: 1px solid #ddddea;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.legal-results strong {
+    display: block;
+    color: #40407e;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.legal-results span {
+    color: #55556c;
+    font-size: 14px;
+}
+
+.legal-results a::after {
+    content: "↗";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    color: #40407e;
+    font-size: 18px;
+}
+
+.legal-results a:hover, .legal-toolbar button:hover {
+    background: #ededfa;
+    border-color: #40407e;
+    text-decoration: none;
+}
+
+#legal-directory :focus-visible {
+    outline: 2px solid #40407e;
+    outline-offset: 2px;
+}
+
+.legal-results p:empty {
+    display: none;
+}

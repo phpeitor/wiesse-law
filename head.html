@@ -65,37 +65,10 @@
                         <li><a href="contacto.html">Contacto</a>
                         </li>
 
-                        <li class="dropdown"> <a href="#" class="dropdown-toggle" data-toggle="dropdown"
-                        role="button" aria-haspopup="true" aria-expanded="false">Recursos Jurídicos <span
-                        class="caret"></span></a>
-                            <ul class="dropdown-menu">
-                                <li> <a href="https://cej.pj.gob.pe/cej/forms/busquedaform.html" target="_blank">CEJ</a>
-                                </li>
-                                <li> <a href="https://spij.minjus.gob.pe/spij-ext-web/#/inicio" target="_blank">SPIJ</a>
-                                </li>
-                                <li> <a href="https://elperuano.pe/" target="_blank">El Peruano</a>
-                                </li>
-                                <li> <a href="https://www.sunat.gob.pe/" target="_blank">SUNAT</a>
-                                </li>
-                                <li> <a href="https://www.sunarp.gob.pe/serviciosenlinea/portal/index.html" target="_blank">SUNARP</a>
-                                </li>
-                                <li> <a href="https://www.gob.pe/indecopi/" target="_blank">INDECOPI</a>
-                                </li>
-                                <li> <a href="#">Portal Tribunal</a>
-                                    <ul class="sub-menu">
-                                        <li><a href="https://apps9.mineco.gob.pe/portaltf/app/login.html#!" target="_blank">Tribunal Fiscal</a></li>
-                                        <li><a href="https://www.tc.gob.pe/" target="_blank">Tribunal Constitucional</a></li>
-                                    </ul>
-                                </li>
-                                <li> <a href="#">Poder Judicial</a>
-                                    <ul class="sub-menu">
-                                        <li><a href="https://jurisprudencia.pj.gob.pe/jurisprudenciaweb/faces/page/inicio.xhtml" target="_blank">Jurisprudencias</a></li>
-                                        <li><a href="https://www.pj.gob.pe/wps/wcm/connect/cij-juris/s_jurisprudencia_sistematizada" target="_blank">Jurisprudencia Sistematizada</a></li>
-                                    </ul>
-                                </li>
-                                <li> <a href="https://corteidh.or.cr/" target="_blank">Corte IDH </a>
-                                </li>
-                            </ul>
+                        <li>
+                            <a href="#legal-directory" role="button" aria-haspopup="dialog" aria-controls="legal-directory">
+                                Recursos Jurídicos <i class="fas fa-th-large" aria-hidden="true"></i>
+                            </a>
                         </li>
                     </ul>
                     <ul class="navbar-right">
@@ -114,3 +87,72 @@
         </div>
     </div>
 </header>
+
+<dialog id="legal-directory" aria-labelledby="legal-title" aria-describedby="legal-note" lang="es">
+    <div class="legal-toolbar">
+        <button type="button" aria-label="Cerrar recursos jurídicos">&times;</button>
+        <h2 id="legal-title">Recursos jurídicos</h2>
+        <p id="legal-note">Cada enlace se abre en una pestaña nueva.</p>
+        <input type="search" placeholder="Buscar por nombre o tema" aria-label="Buscar recursos jurídicos" autofocus>
+    </div>
+    <div class="legal-results">
+        <section>
+            <h3>Expedientes y jurisprudencia</h3>
+            <a href="https://cej.pj.gob.pe/cej/forms/busquedaform.html" target="_blank" rel="noopener noreferrer">
+                <strong>CEJ</strong>
+                <span>Consulta de expedientes judiciales</span>
+            </a>
+            <a href="https://jurisprudencia.pj.gob.pe/jurisprudenciaweb/faces/page/inicio.xhtml" target="_blank" rel="noopener noreferrer">
+                <strong>Jurisprudencia</strong>
+                <span>Buscador del Poder Judicial</span>
+            </a>
+            <a href="https://www.pj.gob.pe/wps/wcm/connect/cij-juris/s_jurisprudencia_sistematizada" target="_blank" rel="noopener noreferrer">
+                <strong>Jurisprudencia sistematizada</strong>
+                <span>Resoluciones del Poder Judicial</span>
+            </a>
+        </section>
+        <section>
+            <h3>Normas y publicaciones</h3>
+            <a href="https://spij.minjus.gob.pe/spij-ext-web/#/inicio" target="_blank" rel="noopener noreferrer">
+                <strong>SPIJ</strong>
+                <span>Sistema Peruano de Información Jurídica</span>
+            </a>
+            <a href="https://elperuano.pe/" target="_blank" rel="noopener noreferrer">
+                <strong>El Peruano</strong>
+                <span>Diario oficial y normas legales</span>
+            </a>
+        </section>
+        <section>
+            <h3>Tribunales y cortes</h3>
+            <a href="https://apps9.mineco.gob.pe/portaltf/app/login.html#!" target="_blank" rel="noopener noreferrer">
+                <strong>Tribunal Fiscal</strong>
+                <span>Portal del Tribunal Fiscal</span>
+            </a>
+            <a href="https://www.tc.gob.pe/" target="_blank" rel="noopener noreferrer">
+                <strong>Tribunal Constitucional</strong>
+                <span>Justicia constitucional</span>
+            </a>
+            <a href="https://corteidh.or.cr/" target="_blank" rel="noopener noreferrer">
+                <strong>Corte IDH</strong>
+                <span>Corte Interamericana de Derechos Humanos</span>
+            </a>
+        </section>
+        <section>
+            <h3>Trámites y servicios</h3>
+            <a href="https://www.sunat.gob.pe/" target="_blank" rel="noopener noreferrer">
+                <strong>SUNAT</strong>
+                <span>Impuestos y aduanas</span>
+            </a>
+            <a href="https://www.sunarp.gob.pe/serviciosenlinea/portal/index.html" target="_blank" rel="noopener noreferrer">
+                <strong>SUNARP</strong>
+                <span>Registros públicos en línea</span>
+            </a>
+            <a href="https://www.gob.pe/indecopi/" target="_blank" rel="noopener noreferrer">
+                <strong>INDECOPI</strong>
+                <span>Protección al consumidor y propiedad intelectual</span>
+            </a>
+        </section>
+        <p role="status"></p>
+    </div>
+</dialog>
+<script src="./js/legal-directory.js"></script>
