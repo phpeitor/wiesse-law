@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2544" height="912" viewBox="-825 -290 4070.4 1459.2">
+  <defs>
+    <!-- Relief outlines traced at 1.6 times the photograph's native size. -->
+    <path id="first" d="M127 287L163 260 172 256 179 246 194 241 196 234 206 228 223 226 230 233 224 239 211 241 205 247 222 243 246 227 251 228 221 252 196 257 181 270 190 271 179 282 160 284 166 270 148 285Z"/>
+    <path id="second" d="M271 266L293 248 291 243 306 235 312 226 327 216 343 216 347 222 335 230 320 234 314 242 287 265Z"/>
+    <path id="third" d="M692 243L718 222 715 218 733 208 745 207 758 196 771 198 778 192 789 197 813 195 789 211 780 213 771 230 764 230 763 216 743 234 729 236 739 221 709 240Z M740 198L758 184 758 178 777 167 796 166 801 171 786 181 775 179 757 198Z M783 194L800 181 808 170 823 163 845 162 857 164 829 179 820 192 811 191 816 180 795 195Z"/>
+    <path id="fourth" d="M892 210L918 185 924 173 950 161 956 151 975 146 993 150 988 159 975 163 996 163 978 176 961 179 941 199 952 198 926 211 934 195 908 210Z M1031 155C1048 129 980 130 942 147L877 197C834 232 879 242 980 208L991 198C908 230 848 229 883 201L946 151C977 140 1026 139 1027 155Z"/>
+    <path id="fifth" d="M1055 211L1087 181 1085 174 1110 170 1132 151 1149 154 1160 148 1141 146 1154 134 1178 129 1196 134 1200 143 1228 126 1239 128 1202 151 1181 154 1150 183 1140 198 1114 205 1122 187 1099 188 1076 208Z"/>
+    <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="-150" y1="0" x2="120" y2="130">
+      <stop stop-color="#ffad37" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#ffc65d" stop-opacity=".65"/>
+      <stop offset=".5" stop-color="#fff0ad" stop-opacity=".96"/>
+      <stop offset=".62" stop-color="#ffc65d" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffad37" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate"
+        values="-240 0;1360 0;1360 0" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="halo" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <g id="reliefs">
+      <use href="#first"/><use href="#second"/><use href="#third"/>
+      <use href="#fourth"/><use href="#fifth"/>
+    </g>
+  </defs>
+  <use href="#reliefs" fill="#ffb644" filter="url(#halo)">
+    <animate attributeName="opacity" values=".12;.55;.12" dur="5s" repeatCount="indefinite"/>
+  </use>
+  <use href="#reliefs" fill="url(#glint)"/>
+</svg>

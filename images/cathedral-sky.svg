@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="362" viewBox="0 0 1000 362">
+  <defs>
+    <linearGradient id="haze" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(1 145)">
+      <stop stop-color="white"/>
+      <stop offset=".42" stop-color="white" stop-opacity=".85"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <!-- Trace the skyline in the source photo's coordinates. -->
+  <path filter="url(#soft)" fill="url(#haze)" d="M0 0H790L780 10 775 23 760 45 768 47 772 88 763 103 709 117 660 121 644 78 630 121 574 137 577 103 564 94Q562 76 552 71L553 46Q550 35 541 32L539 24H537L535 32Q522 35 522 47L523 70Q507 76 505 94L494 104 490 150H0Z
+    M849 0H1000V150H896L882 108 868 58 874 38 856 21Z"/>
+</svg>

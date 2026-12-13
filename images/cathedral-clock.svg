@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2608" height="944" viewBox="0 0 2608 944">
+  <defs>
+    <radialGradient id="dial">
+      <stop stop-color="#be5243"/>
+      <stop offset=".88" stop-color="#b94a3b"/>
+      <stop offset="1" stop-color="#b94a3b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Project both hands onto the dial before placing it in photo coordinates. -->
+  <g transform="translate(2137.5 432) rotate(-7) scale(1 .86)">
+    <circle r="21" fill="url(#dial)"/>
+    <g fill="#47110c" stroke="#e78a59" stroke-width=".55">
+      <path d="M0 -15 L3 -9 1.8 -5 1.6 3 H-1.6 L-1.8 -5 -3 -9Z">
+        <animateTransform attributeName="transform" type="rotate" from="115" to="475" dur="144s" repeatCount="indefinite"/>
+      </path>
+      <path d="M0 -21 L2.3 -15 1.25 -12 1.25 5 H-1.25 L-1.25 -12 -2.3 -15Z">
+        <animateTransform attributeName="transform" type="rotate" from="300" to="660" dur="12s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <circle r="2.5" fill="#f1b16a" stroke="#541b12" stroke-width="1.2"/>
+  </g>
+</svg>
