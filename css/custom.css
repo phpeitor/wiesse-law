@@ -351,6 +351,42 @@ header {
 	background-size: cover;
 	padding: 110px 0;
 }
+.contact-banner {
+    --flag-position: center;
+    position: relative;
+    overflow: hidden;
+    background-position: var(--flag-position);
+}
+.contact-banner .container {
+    position: relative;
+}
+.contact-flag {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--flag-position);
+    pointer-events: none;
+}
+@media (max-width: 600px) {
+    .contact-banner {
+        --flag-position: calc(50% + 22vw) center;
+    }
+    .contact-banner .container {
+        text-shadow: 0 1px 6px #220c2a;
+    }
+    .contact-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #220c2a59 44%, transparent 57%);
+        pointer-events: none;
+    }
+    .contact-banner .container {
+        z-index: 1;
+    }
+}
 .subheader h2 {
 	color: #fff;
 	font-weight: 700;
@@ -1910,6 +1946,60 @@ ul.team-social a:hover {
 .city-tour .legal-video-trigger:focus-visible img {
 	opacity: .85;
 	transform: scale(1.08);
+}
+.interview-photo {
+    position: relative;
+    pointer-events: none;
+}
+.interview-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .interview-photo {
+        transform-origin: 55% 36%;
+        animation: interview-camera 9s ease-in-out infinite alternate;
+    }
+    .interview-photo::before, .interview-photo::after {
+        content: "";
+        position: absolute;
+        mix-blend-mode: screen;
+    }
+    .interview-photo::before {
+        inset: 0;
+        background: linear-gradient(119deg, #ffbf763d 0%, #ffc6800a 44%, transparent 56%),
+                    radial-gradient(ellipse at 24% 0%, #ffdb9870, transparent 52%);
+        animation: interview-sun 7s ease-in-out infinite alternate;
+    }
+    /* The reflection moves with the photograph, centered on the glasses. */
+    .interview-photo::after {
+        left: 55%;
+        top: 23.5%;
+        width: 12%;
+        height: 8%;
+        background: radial-gradient(ellipse 50% 5%, #fff9de, transparent),
+                    radial-gradient(ellipse 4% 45%, #ffe1a4, transparent),
+                    radial-gradient(ellipse 24% 39%, #ffc278ad, transparent);
+        animation: interview-glint 6s ease-in-out infinite;
+    }
+}
+@keyframes interview-camera {
+    from { transform: scale(1); }
+    to { transform: scale(1.075); }
+}
+@keyframes interview-sun {
+    from { opacity: .12; }
+    to { opacity: .82; }
+}
+@keyframes interview-glint {
+    0%, 16%, 35%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.35); }
+    24% { opacity: .94; transform: translate(-50%, -50%) scale(1) rotate(-10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .interview-card .legal-video-trigger {
+        animation: none;
+    }
 }
 @keyframes legal-tiktok-bounce {
 	0%, 55%, 100% {
@@ -4975,6 +5065,21 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00000000', e
 .team-info ul li a:hover {
 	color: #a68437;
 }
+#h3team-slider.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+@media (max-width: 599px) {
+    #h3team-slider.staff-grid { grid-template-columns: 1fr; }
+}
+#h3team-slider .owl-nav.disabled {
+    display: none;
+}
+#h3team-slider .owl-nav .disabled {
+    opacity: .35;
+    pointer-events: none;
+}
 #h3team-slider .owl-nav {
 	position: absolute;
 	top: -50px;
@@ -5474,6 +5579,160 @@ a.join-now {
 .h3-team-box:hover img {
 	transform: scale(1.09);
 	-webkit-transform: scale(1.09);
+}
+#h3team-slider .h3-team-box img {
+    display: block;
+    transform: none;
+    transition: none;
+}
+#h3team-slider .h3-team-box::after {
+    background: linear-gradient(transparent 30%, #0002 52%, #000e 100%);
+    pointer-events: none;
+}
+#h3team-slider .h3-team-box:hover::after,
+#h3team-slider .h3-team-box:focus-within::after {
+    background: linear-gradient(transparent 24%, #0004 48%, #000f 100%);
+}
+#h3team-slider .team-info {
+    bottom: 0;
+}
+#h3team-slider .team-info :is(p, ul) {
+    max-height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+#h3team-slider .h3-team-box:is(:hover, :focus-within) .team-info :is(p, ul) {
+    max-height: none;
+    visibility: visible;
+    opacity: 1;
+    padding-top: 8px;
+}
+.staff-library {
+    display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    #h3team-slider .h3-team-box { transform: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    #h3team-slider .h3-team-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        border-radius: inherit;
+        background: radial-gradient(ellipse 60% 30% at var(--staff-light, 50%) 0%, #ffc87670, transparent);
+        box-shadow: inset 0 0 0 1px #ffdc9573;
+        opacity: 0;
+        transition: opacity .4s;
+    }
+    #h3team-slider .h3-team-box:is(:hover, :focus-within)::before {
+        opacity: 1;
+    }
+    #h3team-slider .team-info::before {
+        content: "";
+        display: block;
+        width: 36px;
+        height: 2px;
+        margin-bottom: 10px;
+        background: linear-gradient(90deg, #e7b15c, #fff2bf);
+        transition: width .5s;
+    }
+    #h3team-slider .h3-team-box:is(:hover, :focus-within) .team-info::before {
+        width: 82px;
+    }
+    #h3team-slider.staff-visible.staff-grid > .item,
+    #h3team-slider.staff-visible .owl-item.active > .item {
+        animation: staff-reveal 1.15s cubic-bezier(.18,.78,.25,1);
+    }
+    @supports (mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent)) {
+        #h3team-slider .staff-library {
+            --ceiling: 14%;
+            --side: 22%;
+            --lamp: 53% 5%;
+            --desk: 86% 60%;
+            --shelves: linear-gradient(black 0%, transparent var(--ceiling)),
+                radial-gradient(ellipse var(--side) 36% at 0 23%, black 57%, transparent),
+                radial-gradient(ellipse var(--side) 36% at 100% 23%, black 57%, transparent),
+                radial-gradient(ellipse 14% 20% at 100% 56%, black 40%, transparent);
+            display: block;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            -webkit-mask-image: var(--shelves);
+            mask-image: var(--shelves);
+        }
+        #h3team-slider img[src$="h3-team1.jpg"] + .staff-library {
+            --ceiling: 30%;
+            --side: 33%;
+            --desk: 86% 64%;
+        }
+        #h3team-slider img[src$="h3-team2.jpg"] + .staff-library {
+            --ceiling: 26%;
+            --side: 30%;
+            --lamp: 87% 1%;
+            --desk: 88% 49%;
+        }
+        .staff-library > span, .staff-library::before, .staff-library::after {
+            position: absolute;
+            inset: 0;
+        }
+        .staff-library::before, .staff-library::after {
+            content: "";
+            z-index: 1;
+            mix-blend-mode: screen;
+        }
+        #h3team-slider .staff-library img {
+            animation: shelf-depth 6s ease-in-out infinite alternate paused;
+        }
+        .staff-library::before {
+            background: radial-gradient(ellipse 25% 21% at var(--lamp), #ffca77ed, transparent),
+                radial-gradient(ellipse 21% 18% at var(--desk), #ffb448ef, transparent),
+                linear-gradient(110deg, transparent 36%, #ffbe5440 43%, #ffe3a6ad 48%, #ffbc513d 52%, transparent 62%);
+            background-size: 100% 100%, 100% 100%, 240% 100%;
+            background-repeat: no-repeat;
+            animation: library-glow 7s ease-in-out infinite paused;
+        }
+        .staff-library::after {
+            background: radial-gradient(circle at 8% 32%, #ffedbf 0, transparent 1.6px),
+                radial-gradient(circle at 19% 18%, #ffdc98 0, transparent 2px),
+                radial-gradient(circle at 58% 13%, #ffe4a7 0, transparent 1.5px),
+                radial-gradient(circle at 83% 26%, #ffdea4 0, transparent 1.8px),
+                radial-gradient(circle at 92% 46%, #ffdea4 0, transparent 2px);
+            animation: library-dust 7s ease-in-out infinite paused;
+        }
+        #h3team-slider.staff-visible :is(.active, .staff-grid > .item) .staff-library img,
+        #h3team-slider.staff-visible :is(.active, .staff-grid > .item) .staff-library::before,
+        #h3team-slider.staff-visible :is(.active, .staff-grid > .item) .staff-library::after {
+            animation-play-state: running;
+        }
+        :is(.owl-item, .staff-grid > .item):nth-child(even) .staff-library::before,
+        :is(.owl-item, .staff-grid > .item):nth-child(even) .staff-library::after {
+            animation-delay: -2.5s;
+        }
+    }
+}
+@keyframes staff-reveal {
+    from { transform: translateY(16px) scale(.96); filter: brightness(.62); }
+    to { transform: translateY(0) scale(1); filter: brightness(1); }
+}
+@keyframes shelf-depth {
+    from { transform: scale(1.018) translate3d(-.3%, -.25%, 0); }
+    to { transform: scale(1.036) translate3d(.35%, .25%, 0); }
+}
+@keyframes library-glow {
+    0% { opacity: .36; background-position: center, center, 100% 0; }
+    36% { opacity: .95; }
+    78%, 100% { opacity: .36; background-position: center, center, 0 0; }
+}
+@keyframes library-dust {
+    0% { opacity: 0; transform: translate3d(-2%, 9%, 0); }
+    45% { opacity: .9; }
+    100% { opacity: 0; transform: translate3d(4%, -12%, 0); }
 }
 /*Team Details*/
 
@@ -6310,9 +6569,86 @@ body .panel-group .panel+.panel {
 	left: 0;
 	opacity: 1;
 }
-.gallery-thumb.lightbox-ready a {
-	left: 0;
-	opacity: 1;
+.gallery-thumb.campus img {
+    display: block;
+}
+.gallery-thumb.campus::after {
+    content: none;
+}
+.gallery-thumb.campus a {
+    inset: auto 12px 12px auto;
+    opacity: 1;
+    box-shadow: 0 2px 10px #0004;
+}
+.gallery-thumb.campus a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Mask the moving copy of each photo above the roofline. */
+    .campus-usat {
+        --photo: url("../images/u4.png");
+        --sky: radial-gradient(ellipse 43% 38% at 0 0, black 60%, transparent),
+               radial-gradient(ellipse 20% 33% at 24% 0, black 56%, transparent);
+    }
+    .campus-salamanca {
+        --photo: url("../images/u2.png");
+        --sky: radial-gradient(ellipse 24% 36% at 34% 0, black 62%, transparent),
+               radial-gradient(ellipse 13% 26% at 81% 0, black 48%, transparent);
+    }
+    .campus-usmp {
+        --photo: url("../images/u5.png");
+        --sky: radial-gradient(ellipse 29% 40% at 47% 0, black 62%, transparent),
+               radial-gradient(ellipse 30% 31% at 78% 0, black 50%, transparent);
+    }
+    @supports (mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent)) {
+        .campus-sky, .campus-sky::before, .campus::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .campus-sky {
+            -webkit-mask-image: var(--sky);
+            mask-image: var(--sky);
+        }
+        .campus-sky::before {
+            background: var(--photo) center / cover;
+            transform-origin: center top;
+            animation: campus-clouds 11s ease-in-out -3s infinite alternate;
+        }
+        .campus-usat::before {
+            inset: 42% 3% 41%;
+            background: linear-gradient(110deg, transparent 39%, #ffeac16b 50%, transparent 61%);
+            background-size: 300% 100%;
+            animation: campus-sign 6s ease-in-out infinite;
+        }
+        .campus-salamanca::before {
+            background: radial-gradient(ellipse 6% 11% at 37.4% 81%, #ffb344b3, transparent),
+                        radial-gradient(ellipse 10% 21% at 63% 38%, #ffb15580, transparent);
+            mix-blend-mode: screen;
+            animation: campus-light 3s ease-in-out infinite alternate;
+        }
+        .campus-usmp::before {
+            background: radial-gradient(ellipse 29% 39% at 82% 42%, #ffd788bf, transparent),
+                        linear-gradient(115deg, transparent 56%, #ffdf9038 66%, transparent 75%);
+            mix-blend-mode: screen;
+            animation: campus-light 4.5s ease-in-out infinite alternate;
+        }
+    }
+}
+@keyframes campus-clouds {
+    from { transform: translateX(-4%) scale(1.09); }
+    to { transform: translateX(4%) scale(1.09); }
+}
+@keyframes campus-sign {
+    0% { background-position: 100% 0; }
+    60%, 100% { background-position: 0 0; }
+}
+@keyframes campus-light {
+    from { opacity: .1; }
+    to { opacity: .92; }
 }
 .gallery-thumb a:hover, .study-thumb a:hover {
 	background: #a68437;
@@ -8244,3 +8580,119 @@ a[data-toggle="collapse"] {
 	-webkit-transition: all ease-in-out 0.3s;
 }
 /******** + ========== + Transition End + ========== + ********/
+
+/* Keep the moving sky inside each slide's background, below the captions. */
+@media (prefers-reduced-motion: no-preference) {
+    @supports (mask-image: linear-gradient(black, transparent)) or (-webkit-mask-image: linear-gradient(black, transparent)) {
+        #rev-slider2 .tp-bgimg::before {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* Keep the mask aligned with the photo as the clouds pass behind it. */
+        #rev-slider2 .tp-bgimg[src*="h3-slide1"]::before {
+            inset: 0;
+            --sky-mask: url("../images/cathedral-sky.svg") center top / cover no-repeat;
+            -webkit-mask: var(--sky-mask);
+            mask: var(--sky-mask);
+            background: url("../images/sky-mist.svg") left top / 145% 44% no-repeat,
+                        url("../images/h3-slide2.jpg") left top / 135% 150% no-repeat;
+            background-blend-mode: soft-light;
+            mix-blend-mode: screen;
+            opacity: .55;
+            animation: cathedral-clouds 16s linear infinite alternate paused;
+        }
+
+        #rev-slider2 .tp-bgimg[src*="h3-slide1"]::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            /* Anchor the dial to the same cover crop while only the light travels. */
+            background: url("../images/cathedral-clock.svg") center top / cover no-repeat,
+                        radial-gradient(ellipse 18% 62% at 64% 41%, #ffcf8938, transparent)
+                        right top / 133% 100% no-repeat;
+            animation: cathedral-light 8s ease-in-out infinite alternate paused;
+        }
+
+        /* Both layers share the slider's top-centered cover crop. */
+        #rev-slider2 .tp-bgimg[src*="h3-slide3"] {
+            /* Revolution sets the original photo inline. */
+            background-image: url("../images/moche-gold.svg"), url("../images/h3-slide3.jpg") !important;
+        }
+
+        /* Museum sky: distant cloud banks and faster sunlit wisps. */
+        #rev-slider2 .tp-bgimg[src*="h3-slide3"]::before,
+        #rev-slider2 .tp-bgimg[src*="h3-slide3"]::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            inset: 0 -16% 74%;
+            --sky-mask: linear-gradient(black 30%, transparent 100%);
+            -webkit-mask-image: var(--sky-mask);
+            mask-image: var(--sky-mask);
+            animation: museum-clouds 18s linear infinite alternate paused;
+        }
+
+        #rev-slider2 .tp-bgimg[src*="h3-slide3"]::before {
+            background: url("../images/h3-slide2.jpg") center top / 100% 340% no-repeat;
+            mix-blend-mode: luminosity;
+            opacity: .55;
+        }
+
+        #rev-slider2 .tp-bgimg[src*="h3-slide3"]::after {
+            background: url("../images/sky-mist.svg") center / 100% 100% no-repeat;
+            opacity: .48;
+            animation-duration: 8s;
+        }
+
+        /* Move the sunset's own clouds and fade out above the pier. */
+        #rev-slider2 .tp-bgimg[src*="h3-slide2"]::before {
+            inset: 0;
+            background: inherit;
+            opacity: 1;
+            transform-origin: center top;
+            --sky-mask: linear-gradient(black 10%, transparent 32%);
+            -webkit-mask-image: var(--sky-mask);
+            mask-image: var(--sky-mask);
+            animation: wiesse-sunset 10s ease-in-out infinite alternate paused;
+        }
+
+        #rev-slider2 .tp-bgimg > .pier-scene {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            max-width: none;
+        }
+
+        #rev-slider2 .processing-revslide .tp-bgimg::after,
+        #rev-slider2 .active-revslide .tp-bgimg::after,
+        #rev-slider2 .processing-revslide .tp-bgimg::before,
+        #rev-slider2 .active-revslide .tp-bgimg::before {
+            animation-play-state: running;
+        }
+    }
+}
+
+@keyframes cathedral-clouds {
+    from { background-position: 100% 0, 100% 0; }
+    to { background-position: 0 0, 35% 0; }
+}
+
+@keyframes cathedral-light {
+    from { background-position: center top, right top; }
+    to { background-position: center top, left top; }
+}
+
+@keyframes museum-clouds {
+    from { transform: translate3d(-11%, 0, 0); }
+    to { transform: translate3d(11%, -3%, 0); }
+}
+
+@keyframes wiesse-sunset {
+    from { transform: translateX(-2.5%) scale(1.055); }
+    to { transform: translateX(2.5%) scale(1.055); }
+}
